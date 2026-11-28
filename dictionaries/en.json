@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "about": "About",
+    "contact": "Contact"
+  },
+  "paths": {
+    "experience": {
+      "label": "To Experience.",
+      "tagline": "places, people, and what stays with me"
+    },
+    "expand": {
+      "label": "To Expand.",
+      "tagline": "things I build to understand them"
+    },
+    "express": {
+      "label": "To Express.",
+      "tagline": "sounds I can't keep to myself"
+    }
+  }
+}

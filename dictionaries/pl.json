@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "about": "O mnie",
+    "contact": "Kontakt"
+  },
+  "paths": {
+    "experience": {
+      "label": "To Experience.",
+      "tagline": "miejsca, ludzie i to, co we mnie zostaje"
+    },
+    "expand": {
+      "label": "To Expand.",
+      "tagline": "rzeczy, które buduję, żeby je zrozumieć"
+    },
+    "express": {
+      "label": "To Express.",
+      "tagline": "dźwięki, których nie umiem zatrzymać dla siebie"
+    }
+  }
+}
