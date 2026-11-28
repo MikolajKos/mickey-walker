@@ -1,0 +1,51 @@
+# CI: przy każdym pull requeście i każdym pushu na main sprawdza, czy projekt się buduje.
+# Wynik widać przy PR jako ✅ albo ❌.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Minimalne uprawnienia: workflow tylko czyta kod, niczego nie zapisuje w repo.
+permissions:
+  contents: read
+
+# Nowy push do tej samej gałęzi anuluje poprzednie, niedokończone sprawdzanie.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Akcje przypięte do konkretnych commitów (tag można przestawić, commita nie).
+      # Dependabot sam podbija te wersje.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Instalacja dokładnie tych wersji, które są w package-lock.json.
+      - run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+      # Przerywa, jeśli w zależnościach jest znana podatność o poziomie high albo critical.
+      - name: Audit dependencies
+        run: npm audit --audit-level=high --omit=dev

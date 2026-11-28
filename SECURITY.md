@@ -40,6 +40,12 @@ npm audit
 - **Strict-Transport-Security**, **X-Content-Type-Options**, **X-Frame-Options**, **Referrer-Policy**, **Permissions-Policy**, **Cross-Origin-Opener-Policy**.
 - `poweredByHeader: false`.
 
+## CI (`.github/workflows/ci.yml`)
+
+Every pull request and every push to `main` runs lint, type check, build and `npm audit --audit-level=high --omit=dev`.
+The workflow has read-only permissions, actions are pinned to commit SHAs (Dependabot keeps them updated),
+and checkout does not persist credentials. Do not merge a PR with a red check.
+
 ## Accounts (the most likely real attack)
 
 - 2FA (authenticator app or hardware key, not SMS) on GitHub, Vercel and the domain registrar.
