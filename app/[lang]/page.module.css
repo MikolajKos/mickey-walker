@@ -1,0 +1,31 @@
+/* overflow-x: clip ucina pochylone kartki wystające poza ekran, ale (w odróżnieniu od hidden)
+   nie psuje position: sticky. timeline-scope udostępnia osie scrolla kartek całej stronie. */
+.main {
+  overflow-x: clip;
+  timeline-scope: --c1, --c2, --c3;
+}
+
+/* Każda kartka wystawia swoją "oś widoczności" (jak daleko wjechała na ekran). */
+.t1 { view-timeline-name: --c1; }
+.t2 { view-timeline-name: --c2; }
+.t3 { view-timeline-name: --c3; }
+
+/* Detal: karta, na którą najeżdża następna, lekko gaśnie. Tylko tam, gdzie działa stos kart
+   i gdzie przeglądarka wspiera animacje sterowane scrollem. Inne przeglądarki po prostu tego nie pokażą. */
+@keyframes recede {
+  to { filter: brightness(0.7); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+    .recede1,
+    .recede2,
+    .recede3 {
+      animation: recede linear both;
+      animation-range: entry 0% entry 100%;
+    }
+    .recede1 { animation-timeline: --c1; } /* hero gaśnie, gdy wjeżdża kartka 1 */
+    .recede2 { animation-timeline: --c2; }
+    .recede3 { animation-timeline: --c3; }
+  }
+}

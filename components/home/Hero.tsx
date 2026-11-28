@@ -26,6 +26,7 @@ type HeroProps = {
   paths: HeroPath[];
   latest: { title: string; href: string; pathLabel: string } | null;
   labels: { latest: string; in: string; scrollToPaths: string };
+  className?: string; // dodatkowa klasa z zewnątrz (np. przyciemnianie, gdy najeżdża kartka)
 };
 
 // Kolory ścieżek: akcent napisu i tło hero po najechaniu.
@@ -36,11 +37,11 @@ const THEME: Record<PathId, { accent: string; bg: string }> = {
 };
 const NEUTRAL_BG = "#1e1c1a";
 
-export function Hero({ header, paths, latest, labels }: HeroProps) {
+export function Hero({ header, paths, latest, labels, className }: HeroProps) {
   const [hover, setHover] = useState<PathId | null>(null);
 
   return (
-    <section className={styles.hero} style={{ backgroundColor: hover ? THEME[hover].bg : NEUTRAL_BG }}>
+    <section className={`${styles.hero} ${className ?? ""}`} style={{ backgroundColor: hover ? THEME[hover].bg : NEUTRAL_BG }}>
       {/* Warstwy tła. Widoczna jest ta, której data-visible === "true". */}
       <div className={styles.layer} data-visible={hover === null}>
         <Image src={peakPhoto} alt="" fill priority placeholder="blur" sizes="100vw" className={styles.photo} style={{ objectPosition: "50% 38%" }} />

@@ -20,6 +20,20 @@
   "home": {
     "latest": "Najnowszy:",
     "in": "w",
-    "scrollToPaths": "Przewiń do ścieżek"
+    "scrollToPaths": "Przewiń do ścieżek",
+    "lately": "Ostatnio",
+    "stepIn": "Wejdź"
+  },
+  "chapters": {
+    "experience": "[Dwa, trzy zdania od serca: czym są dla ciebie podróże i co z nich przywozisz.]",
+    "expand": "[Dwa, trzy zdania: co cię ciągnie do kodu i elektroniki.]",
+    "express": "[Dwa, trzy zdania: czym jest dla ciebie tworzenie muzyki.]"
+  },
+  "footer": {
+    "github": "GitHub"
+  },
+  "alt": {
+    "experience": "Uśmiechnięty na górskim szlaku z kijkami, za mną zamglona dolina",
+    "express": "Okładka albumu: ja w jasnym swetrze między ciemnymi pniami sosen"
   }
 }

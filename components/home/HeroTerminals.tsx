@@ -42,6 +42,28 @@ function PromptIcon() {
   );
 }
 
+// Okno "Crazy Printer API": używane w hero (jako jedno z trzech okien) i w rozdziale To Expand.
+export function CrazyPrinterTerminal({ className }: { className?: string }) {
+  return (
+    <div className={`${styles.term} ${className ?? ""}`}>
+      <div className={styles.bar}><PromptIcon />Crazy Printer API</div>
+      <div className={styles.box}>
+        <pre className={styles.pre}>[ SYSTEM INITIATED: MASSIVE LOG GENERATION PROTOCOL ]</pre>
+        <pre className={`${styles.pre} ${styles.banner}`}>{BANNER}</pre>
+        <pre className={styles.pre}>&quot;Because generating 2 Terabytes of fake logs shouldn&apos;t be boring.&quot;</pre>
+        <pre className={`${styles.pre} ${styles.specs}`}>
+          <span className={styles.master}>&gt;</span> ENGINE : C++20 Asynchronous Multithreading Architecture{"\n"}
+          <span className={styles.master}>&gt;</span> STATUS : Ready to crush I/O limits
+        </pre>
+      </div>
+      <pre className={styles.pre}>
+        <span className={styles.dim}>[2026-11-27 19:46:00.436]</span> <span className={styles.ok}>[info]</span> [thread 1] Waking up the printer...{"\n"}
+        <span className={styles.dim}>[2026-11-27 19:46:00.456]</span> <span className={styles.ok}>[info]</span> [thread 1] Listening on port 8080
+      </pre>
+    </div>
+  );
+}
+
 export function HeroTerminals() {
   return (
     <div className={styles.layer} aria-hidden="true">
@@ -61,22 +83,7 @@ export function HeroTerminals() {
         </pre>
       </div>
 
-      <div className={`${styles.term} ${styles.t2}`}>
-        <div className={styles.bar}><PromptIcon />Crazy Printer API</div>
-        <div className={styles.box}>
-          <pre className={styles.pre}>[ SYSTEM INITIATED: MASSIVE LOG GENERATION PROTOCOL ]</pre>
-          <pre className={`${styles.pre} ${styles.banner}`}>{BANNER}</pre>
-          <pre className={styles.pre}>&quot;Because generating 2 Terabytes of fake logs shouldn&apos;t be boring.&quot;</pre>
-          <pre className={`${styles.pre} ${styles.specs}`}>
-            <span className={styles.master}>&gt;</span> ENGINE : C++20 Asynchronous Multithreading Architecture{"\n"}
-            <span className={styles.master}>&gt;</span> STATUS : Ready to crush I/O limits
-          </pre>
-        </div>
-        <pre className={styles.pre}>
-          <span className={styles.dim}>[2026-11-27 19:46:00.436]</span> <span className={styles.ok}>[info]</span> [thread 1] Waking up the printer...{"\n"}
-          <span className={styles.dim}>[2026-11-27 19:46:00.456]</span> <span className={styles.ok}>[info]</span> [thread 1] Listening on port 8080
-        </pre>
-      </div>
+      <CrazyPrinterTerminal className={styles.t2} />
 
       <div className={`${styles.term} ${styles.t3}`}>
         <div className={styles.bar}>git log --graph</div>
