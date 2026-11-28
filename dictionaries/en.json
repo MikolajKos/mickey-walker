@@ -20,6 +20,20 @@
   "home": {
     "latest": "Latest:",
     "in": "in",
-    "scrollToPaths": "Scroll to paths"
+    "scrollToPaths": "Scroll to paths",
+    "lately": "Lately",
+    "stepIn": "Step in"
+  },
+  "chapters": {
+    "experience": "[Two or three sentences from the heart: what travelling means to you and what you bring back.]",
+    "expand": "[Two or three sentences: what draws you to code and electronics.]",
+    "express": "[Two or three sentences: what making music is for you.]"
+  },
+  "footer": {
+    "github": "GitHub"
+  },
+  "alt": {
+    "experience": "Me smiling on a mountain trail with trekking poles, a misty valley behind",
+    "express": "Album cover: me in a pale sweater, standing between dark pine trunks"
   }
 }
