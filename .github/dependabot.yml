@@ -7,6 +7,14 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Główne wersje, których narzędzia Next.js jeszcze nie obsługują
+    # (typescript-eslint nie działa z TS 7, wtyczki eslint-config-next deklarują ESLint do wersji 9).
+    # Usuń te wpisy, gdy eslint-config-next zacznie je wspierać.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
     groups:
       next-and-react:
         patterns:
@@ -16,3 +24,9 @@ updates:
           - "eslint-config-next"
           - "@types/react"
           - "@types/react-dom"
+
+  # Akcje GitHuba użyte w CI (przypięte do commitów): Dependabot podbija je razem z komentarzem wersji.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
