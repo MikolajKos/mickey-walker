@@ -1,0 +1,18 @@
+# Dependabot co tydzień sprawdza zależności npm i otwiera pull requesty z aktualizacjami.
+# Aktualizacje bezpieczeństwa przychodzą od razu, niezależnie od harmonogramu.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      next-and-react:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
+          - "eslint-config-next"
+          - "@types/react"
+          - "@types/react-dom"
