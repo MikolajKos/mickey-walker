@@ -16,5 +16,10 @@
       "label": "To Express.",
       "tagline": "sounds I can't keep to myself"
     }
+  },
+  "home": {
+    "latest": "Latest:",
+    "in": "in",
+    "scrollToPaths": "Scroll to paths"
   }
 }

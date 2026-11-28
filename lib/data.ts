@@ -134,3 +134,8 @@ export function getPath(id: PathId): TrailPath {
 export function getPostsByPath(id: PathId): Post[] {
   return posts.filter((p) => p.path === id);
 }
+
+// Najnowszy wpis ze wszystkich ścieżek (daty w formacie ISO sortują się jak zwykłe stringi).
+export function getLatestPost(): Post | undefined {
+  return [...posts].sort((a, b) => b.date.localeCompare(a.date))[0];
+}
