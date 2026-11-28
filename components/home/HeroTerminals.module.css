@@ -1,0 +1,128 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.62;
+  animation: fade 500ms ease;
+  pointer-events: none;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 0.62; }
+}
+
+/* Delikatna siatka (LogGrid), wygasająca ku brzegom. */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(170, 195, 240, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(170, 195, 240, 0.16) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 75% 70% at 65% 45%, #000 20%, transparent 85%);
+}
+
+.term {
+  position: absolute;
+  background: rgba(11, 15, 23, 0.94);
+  border: 1px solid rgba(244, 239, 232, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  font-family: var(--font-mono), monospace;
+  color: #c9d4d2;
+}
+
+/* Kaskada w prawej kolumnie: każde okno nachodzi na sąsiednie tylko rogiem. */
+.t1 { left: 57%; top: 11%; width: min(560px, 27vw); height: 300px; font-size: 11.5px; line-height: 1.5; }
+.t2 { left: 70%; top: 36%; width: min(520px, 26vw); font-size: 10px; line-height: 1.35; }
+.t3 { left: 60%; top: 66%; width: min(540px, 28vw); font-size: 11.5px; line-height: 1.5; }
+
+/* Poniżej 900px: jedno okno w tle. */
+@media (max-width: 899px) {
+  .t2, .t3 { display: none; }
+  .t1 { left: 12px; right: 12px; width: auto; }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(244, 239, 232, 0.05);
+  border-bottom: 1px solid rgba(244, 239, 232, 0.08);
+  font-family: var(--font-ui), sans-serif;
+  font-size: 13px;
+  color: #e6ecea;
+}
+
+.bar svg {
+  width: 14px;
+  height: 14px;
+  color: #5ec4b4;
+}
+
+.pre {
+  margin: 0;
+  padding: 12px 16px;
+  font: inherit;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.box {
+  margin: 14px 16px 4px;
+  border: 3px double rgba(244, 239, 232, 0.55);
+  padding: 4px 12px 10px;
+}
+
+.box .pre { padding: 4px 0; color: #e6ecea; }
+/* Baner ASCII: znaki ramek (█ ╗ ║) nie należą do pobranych zestawów JetBrains Mono,
+   więc cały baner rysuje jedna systemowa czcionka monospace, która je ma. Inaczej szerokości się rozjeżdżają. */
+.box .banner {
+  padding-top: 6px;
+  line-height: 1.05;
+  font-size: 9.5px;
+  font-family: Consolas, "Cascadia Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+}
+.box .specs { border-top: 1px solid rgba(244, 239, 232, 0.25); padding-top: 6px; color: #c9d4d2; }
+
+.line {
+  display: block;
+  opacity: 0;
+  animation: line-in 300ms ease forwards;
+}
+
+.row { display: block; }
+
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 0.4em;
+  vertical-align: -0.2em;
+  background: #5ec4b4;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.master { color: #5ec4b4; }
+.worker { color: #e0b04a; }
+.dim { color: #6f7f7c; }
+.hash { color: #e0b04a; }
+.ok { color: #7fc97f; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer, .line, .cursor { animation: none; }
+  .line { opacity: 1; }
+}

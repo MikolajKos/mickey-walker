@@ -17,7 +17,7 @@ export default async function PathPage({ params }: PageProps<"/[lang]/[path]">) 
 
   return (
     <main style={{ color: "var(--on-dark)" }}>
-      <SiteHeader lang={lang} nav={dict.nav} />
+      <SiteHeader lang={lang} nav={dict.nav} rest={`/${path}`} />
       <div style={{ padding: "4rem" }}>
         <h1>{dict.paths[path].label}</h1>
         <p>{dict.paths[path].tagline}</p>

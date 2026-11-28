@@ -1,15 +1,15 @@
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
-import type { Locale } from "@/lib/locales";
+import { locales, type Locale } from "@/lib/locales";
 import styles from "./SiteHeader.module.css";
 
 type SiteHeaderProps = {
   lang: Locale;
   nav: Dictionary["nav"]; // tylko fragment słownika, którego nagłówek potrzebuje
-  // ZADANIE: dodaj prop z resztą adresu, np. "" na stronie głównej i "/expand" na podstronie
+  rest: string; // reszta adresu po języku: "" na stronie głównej, "/expand" na podstronie
 };
 
-export function SiteHeader({ lang, nav }: SiteHeaderProps) {
+export function SiteHeader({ lang, nav, rest }: SiteHeaderProps) {
   return (
     <header className={styles.header}>
       <Link href={`/${lang}`} className={styles.logo}>
@@ -18,7 +18,21 @@ export function SiteHeader({ lang, nav }: SiteHeaderProps) {
       <nav aria-label="Main" className={styles.nav}>
         <Link href={`/${lang}/about`}>{nav.about}</Link>
         <Link href={`/${lang}/contact`}>{nav.contact}</Link>
-        {/* ZADANIE: tu przełącznik PL / EN */}
+        <span className={styles.langs}>
+          {locales.map((locale, i) => (
+            <span key={locale}>
+              {i > 0 && " / "}
+              <Link
+                href={`/${locale}${rest}`}
+                hrefLang={locale}
+                aria-current={locale === lang ? "true" : undefined}
+                className={styles.lang}
+              >
+                {locale.toUpperCase()}
+              </Link>
+            </span>
+          ))}
+        </span>
       </nav>
     </header>
   );

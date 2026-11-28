@@ -25,3 +25,16 @@
   font-size: 15px;
   font-weight: 500;
 }
+
+.langs {
+  font-size: 13px;
+}
+
+.lang {
+  text-decoration: none;
+  opacity: 0.55;
+}
+
+.lang[aria-current="true"] {
+  opacity: 1;
+}

@@ -1,0 +1,169 @@
+/* Hero na cały ekran, przypięty u góry. Kolejne sekcje strony najeżdżają na niego. */
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--on-dark);
+  transition: background-color 450ms ease;
+}
+
+/* ---------- Warstwy tła ---------- */
+
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+.layer[data-visible="true"] {
+  opacity: 1;
+}
+
+/* Przyciemnienie zdjęcia, żeby białe napisy były czytelne. */
+.layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 11, 8, 0.42);
+}
+
+.side::after {
+  background: rgba(14, 11, 8, 0.5);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* Od 900px: siatka 55/45. Zdjęcia ścieżek tylko w prawej kolumnie, z ostrą krawędzią. */
+@media (min-width: 900px) {
+  .side {
+    left: 55%;
+  }
+  .side::after {
+    background: rgba(14, 11, 8, 0.12);
+  }
+}
+
+/* ---------- Napisy ścieżek ---------- */
+
+.paths {
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  padding: 48px clamp(20px, 5vw, 72px) 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.item {
+  transition: opacity 300ms;
+}
+
+.item[data-dimmed="true"] {
+  opacity: 0.4;
+}
+
+.word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(30px, 9vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: color 300ms;
+}
+
+/* Od 900px napisy mieszczą się w lewych 55% ekranu. */
+@media (min-width: 900px) {
+  .word {
+    font-size: clamp(44px, 5vw, 112px);
+  }
+}
+
+.icon {
+  width: 0.42em;
+  height: 0.42em;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 250ms, transform 250ms;
+}
+
+.word:hover .icon,
+.word:focus-visible .icon {
+  opacity: 1;
+  transform: none;
+}
+
+/* Urządzenia bez hovera (telefony): ikonka zawsze widoczna, przygaszona. */
+@media (hover: none) {
+  .icon {
+    opacity: 0.5;
+    transform: none;
+  }
+}
+
+.tagline {
+  margin: 6px 0 0;
+  font-style: italic;
+  font-size: clamp(17px, 1.6vw, 21px);
+  opacity: 0.72;
+}
+
+/* ---------- Dół hero: najnowszy wpis i strzałka ---------- */
+
+.bottom {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 24px clamp(20px, 5vw, 72px) 20px;
+  font-size: 17px;
+}
+
+.latest {
+  text-decoration: none;
+  min-width: 0;
+}
+
+.latest em {
+  opacity: 0.6;
+}
+
+.down {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: var(--font-ui), sans-serif;
+  font-size: 20px;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}

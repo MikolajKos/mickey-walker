@@ -16,5 +16,10 @@
       "label": "To Express.",
       "tagline": "dźwięki, których nie umiem zatrzymać dla siebie"
     }
+  },
+  "home": {
+    "latest": "Najnowszy:",
+    "in": "w",
+    "scrollToPaths": "Przewiń do ścieżek"
   }
 }
