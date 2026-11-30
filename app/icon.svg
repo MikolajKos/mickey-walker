@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600">
+  <style>
+    .mark { fill: #1c1a17; }
+    .ring { fill: none; stroke: #1c1a17; }
+    @media (prefers-color-scheme: dark) { .mark { fill: #f4efe8; } .ring { stroke: #f4efe8; } }
+  </style>
+  <g class="mark" fill="#1c1a17">
+    <path fill-rule="evenodd" d="M -280.0 0 A 406.00 406.00 0 0 1 280.0 0 A 406.00 406.00 0 0 1 -280.0 0 Z M -214.62 0 A 364.00 364.00 0 0 1 214.62 0 A 364.00 364.00 0 0 1 -214.62 0 Z"/>
+    <circle class="ring" cx="0" cy="0" r="91" fill="none" stroke="#1c1a17" stroke-width="42"/>
+    <circle cx="0" cy="0" r="50"/>
+  </g>
+</svg>
