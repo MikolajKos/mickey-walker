@@ -40,6 +40,12 @@ ring_w = float(re.search(r'stroke-width="([^"]+)"', ring_attrs).group(1))
 pupil_r = float(re.search(r' r="([^"]+)"', pupil_attrs).group(1))
 
 # ---------- components/Logo.tsx ----------
+# viewBox górnej i dolnej połowy (zawias na y = 0, czyli na poziomej osi oka)
+_vx, _vy, _vw, _vh = (float(v) for v in view_box.split())
+assert abs(_vy + _vh / 2) < 1e-6, "oko musi być na środku viewBox"
+vb_top = f"{_vx:g} {_vy:g} {_vw:g} {_vh / 2:g}"
+vb_bottom = f"{_vx:g} 0 {_vw:g} {_vh / 2:g}"
+
 tsx = f'''// Wygenerowane przez design/logo/build_web_assets.py z design/logo/logo.svg. Nie edytuj ręcznie.
 // Kolor bierze się z CSS (currentColor), więc to samo logo działa na jasnym i ciemnym tle.
 
@@ -48,17 +54,40 @@ type LogoProps = {{
   title?: string;
 }};
 
+// Całe logo; każda połówka pokazuje swoją część przez przycięty viewBox.
+function Parts() {{
+  return (
+    <>
+      <path fillRule="evenodd" d="{eye_d}" />
+      <circle cx="0" cy="0" r="{ring_r:g}" fill="none" stroke="currentColor" strokeWidth={{{ring_w:g}}} />
+      <circle cx="0" cy="0" r="{pupil_r:g}" />
+      <path d="{mickey_d}" />
+      <path d="{walker_d}" />
+    </>
+  );
+}}
+
+// Logo z dwóch połówek: zawias na poziomej linii przez środek oka.
+// Obie połówki składają się w 3D do środka jak powieki / kartka (style w SiteHeader.module.css).
+// Dwie zagnieżdżone warstwy każdej połówki: złożenie po załadowaniu i przy najechaniu nie nadpisują sobie animacji.
 export function Logo({{ className, title = "Mickey Walker" }}: LogoProps) {{
   return (
-    <svg viewBox="{view_box}" className={{className}} role="img" aria-label={{title}} fill="currentColor">
-      <path data-part="eye" fillRule="evenodd" d="{eye_d}" />
-      <g data-part="iris">
-        <circle cx="0" cy="0" r="{ring_r:g}" fill="none" stroke="currentColor" strokeWidth={{{ring_w:g}}} />
-        <circle cx="0" cy="0" r="{pupil_r:g}" />
-      </g>
-      <path data-part="mickey" d="{mickey_d}" />
-      <path data-part="walker" d="{walker_d}" />
-    </svg>
+    <span className={{className}} role="img" aria-label={{title}} data-logo>
+      <span data-half="top" data-fold="load">
+        <span data-fold="hover">
+          <svg viewBox="{vb_top}" fill="currentColor" aria-hidden="true">
+            <Parts />
+          </svg>
+        </span>
+      </span>
+      <span data-half="bottom" data-fold="load">
+        <span data-fold="hover">
+          <svg viewBox="{vb_bottom}" fill="currentColor" aria-hidden="true">
+            <Parts />
+          </svg>
+        </span>
+      </span>
+    </span>
   );
 }}
 '''
