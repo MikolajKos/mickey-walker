@@ -47,10 +47,10 @@ export function Hero({ header, paths, latest, labels, className }: HeroProps) {
         <Image src={peakPhoto} alt="" fill priority placeholder="blur" sizes="100vw" className={styles.photo} style={{ objectPosition: "50% 38%" }} />
       </div>
       <div className={`${styles.layer} ${styles.side}`} data-visible={hover === "experience"}>
-        <Image src={experiencePhoto} alt="" fill sizes="(min-width: 900px) 45vw, 100vw" className={styles.photo} style={{ objectPosition: "50% 30%" }} />
+        <Image src={experiencePhoto} alt="" fill loading="eager" fetchPriority="low" sizes="(min-width: 900px) 45vw, 100vw" className={styles.photo} style={{ objectPosition: "50% 30%" }} />
       </div>
       <div className={`${styles.layer} ${styles.side}`} data-visible={hover === "express"}>
-        <Image src={expressPhoto} alt="" fill sizes="(min-width: 900px) 45vw, 100vw" className={styles.photo} style={{ objectPosition: "50% 40%" }} />
+        <Image src={expressPhoto} alt="" fill loading="eager" fetchPriority="low" sizes="(min-width: 900px) 45vw, 100vw" className={styles.photo} style={{ objectPosition: "50% 40%" }} />
       </div>
       {hover === "expand" && <HeroTerminals />}
 
