@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
 import { locales, type Locale } from "@/lib/locales";
+import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
 type SiteHeaderProps = {
@@ -13,7 +14,7 @@ export function SiteHeader({ lang, nav, rest }: SiteHeaderProps) {
   return (
     <header className={styles.header}>
       <Link href={`/${lang}`} className={styles.logo}>
-        Mickey Walker
+        <Logo className={styles.logoMark} />
       </Link>
       <nav aria-label="Main" className={styles.nav}>
         <Link href={`/${lang}/about`}>{nav.about}</Link>
