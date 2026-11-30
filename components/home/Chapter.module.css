@@ -14,7 +14,7 @@
   top: -12px;
   bottom: -48px;
   background-color: var(--tint);
-  background-image: url("/images/paper.jpg");
+  background-image: var(--paper-image);
   background-size: cover;
   background-position: center top;
   background-blend-mode: multiply; /* skan przejmuje odcień ścieżki */

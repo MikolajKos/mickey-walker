@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import styles from "./Chapter.module.css";
 
 export type ChapterTheme = {
+  paper: string; // ścieżka do skanu kartki w public/, np. "/images/paper-lined.jpg"
   tint: string; // odcień kartki (mieszany ze skanem)
   accent: string; // tytuł i linki
   tagline: string;
@@ -40,6 +41,7 @@ export function Chapter(props: ChapterProps) {
 
   // Kolory i pochylenie trafiają do zmiennych CSS, z których korzysta Chapter.module.css.
   const vars = {
+    "--paper-image": `url("${theme.paper}")`,
     "--tint": theme.tint,
     "--accent": theme.accent,
     "--tagline": theme.tagline,
