@@ -16,9 +16,9 @@ import styles from "./page.module.css";
 
 // Kolory kartek i pochylenia. Odcienie są mieszane ze skanem papieru.
 const THEMES: Record<PathId, ChapterTheme> = {
-  experience: { tint: "#f3ebe1", accent: "#9a5418", tagline: "#6b4a2c", text: "#3a3027", muted: "#7a6450", tilt: -1, tiltSmall: -0.3 },
-  expand: { tint: "#e6eeeb", accent: "#1d6b62", tagline: "#2c5a54", text: "#26302e", muted: "#4f6662", tilt: 0.8, tiltSmall: 0.3 },
-  express: { tint: "#f2e7ec", accent: "#9e2c5e", tagline: "#7a3352", text: "#36262d", muted: "#7d5f6c", shadow: "#e7d2db", tilt: -0.6, tiltSmall: -0.25 },
+  experience: { paper: "/images/paper-lined.jpg", tint: "#f3ebe1", accent: "#9a5418", tagline: "#6b4a2c", text: "#3a3027", muted: "#7a6450", tilt: -1, tiltSmall: -0.3 },
+  expand: { paper: "/images/paper-grid.jpg", tint: "#e6eeeb", accent: "#1d6b62", tagline: "#2c5a54", text: "#26302e", muted: "#4f6662", tilt: 0.8, tiltSmall: 0.3 },
+  express: { paper: "/images/paper-staff.jpg", tint: "#f2e7ec", accent: "#9e2c5e", tagline: "#7a3352", text: "#36262d", muted: "#7d5f6c", shadow: "#e7d2db", tilt: -0.6, tiltSmall: -0.25 },
 };
 
 // Strona główna: /en albo /pl. Server Component: składa dane i przekazuje je do komponentów.
