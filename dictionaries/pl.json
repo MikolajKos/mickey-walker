@@ -46,6 +46,9 @@
     "original": "Zobacz odręczny oryginał",
     "page": "Strona",
     "backTo": "Wróć do",
-    "noPosts": "Jeszcze nic tu nie ma. Pierwszy wpis jest w drodze."
+    "noPosts": "Jeszcze nic tu nie ma. Pierwszy wpis jest w drodze.",
+    "previous": "Poprzednia kartka",
+    "next": "Następna kartka",
+    "open": "Otwórz w pełnym rozmiarze"
   }
 }

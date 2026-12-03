@@ -12,6 +12,7 @@ export type PostMeta = {
   date: string; // "RRRR-MM-DD"
   excerpt: string;
   draft?: boolean; // szkic: widoczny lokalnie i w podglądach Vercela, ukryty na produkcji
+  titleImage?: string; // odręczny tytuł jako SVG (design/titles/trace_title.py), np. "/posts/expand/oen-1/title.svg"
   cover?: string; // okładka (skan kartki), ścieżka w public/, np. "/posts/expand/oen-1/cover.jpg"
   coverAlt?: string;
   scans?: string[]; // skany wszystkich stron oryginału, w kolejności
@@ -54,7 +55,10 @@ function validate(file: string, meta: unknown): PostMeta {
   if (typeof m.date !== "string" || !DATE.test(m.date)) fail(file, "meta.date musi mieć format RRRR-MM-DD");
   if (typeof m.excerpt !== "string") fail(file, "meta.excerpt jest wymagany");
   if (m.scans !== undefined && !Array.isArray(m.scans)) fail(file, "meta.scans musi być listą");
-  const images = [m.cover, ...((m.scans as unknown[] | undefined) ?? [])].filter((v) => v !== undefined);
+  if (m.titleImage !== undefined && (typeof m.titleImage !== "string" || !m.titleImage.endsWith(".svg"))) {
+    fail(file, "meta.titleImage musi wskazywać plik .svg");
+  }
+  const images = [m.cover, m.titleImage, ...((m.scans as unknown[] | undefined) ?? [])].filter((v) => v !== undefined);
   for (const image of images) {
     if (typeof image !== "string" || !image.startsWith("/") || image.includes("..")) {
       fail(file, `ścieżki obrazków muszą zaczynać się od "/" (pliki w public/): ${String(image)}`);
@@ -136,6 +140,14 @@ export async function allPostParams(): Promise<{ lang: Locale; path: PathId; slu
   for (const post of await getAllPosts()) keys.set(`${post.path}/${post.slug}`, { path: post.path, slug: post.slug });
   const params = locales.flatMap((lang) => [...keys.values()].map((key) => ({ lang, ...key })));
   return params.length > 0 ? params : [{ lang: locales[0], path: pathIds[0], slug: "brak-wpisow" }];
+}
+
+// Proporcje (szerokość / wysokość) grafiki SVG z public/, odczytane z jej viewBox.
+export async function svgAspectRatio(src: string): Promise<number> {
+  "use cache";
+  const svg = await readFile(path.join(process.cwd(), "public", src), "utf8");
+  const box = svg.match(/viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"/);
+  return box ? Number(box[1]) / Number(box[2]) : 4;
 }
 
 export function postHref(lang: Locale, post: Pick<PostEntry, "path" | "slug">): string {

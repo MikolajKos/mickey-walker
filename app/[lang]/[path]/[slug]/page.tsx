@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageStack } from "@/components/post/PageStack";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getDictionary } from "@/lib/dictionaries";
 import { formatFullDate, postDetail } from "@/lib/format";
 import { hasLocale } from "@/lib/locales";
 import { isPathId } from "@/lib/paths";
-import { allPostParams, getDisplayPost, loadPostContent } from "@/lib/posts";
+import { allPostParams, getDisplayPost, loadPostContent, svgAspectRatio } from "@/lib/posts";
 import styles from "./post.module.css";
 
 // Wszystkie wpisy danej ścieżki (w dowolnym języku), żeby każdy miał stronę w obu językach.
@@ -49,33 +49,49 @@ export default async function PostPage({ params }: PageProps<"/[lang]/[path]/[sl
     postDetail(post),
   ].filter(Boolean);
 
+  // Kartki do stosu: skany oryginału, a jeśli ich nie ma, sama okładka.
+  const pages = meta.scans && meta.scans.length > 0 ? meta.scans : meta.cover ? [meta.cover] : [];
+  const titleRatio = meta.titleImage ? await svgAspectRatio(meta.titleImage) : null;
+
   return (
     <main className={styles.main} data-path={path}>
       <div className={styles.top}>
         <SiteHeader lang={lang} nav={dict.nav} rest={`/${path}/${slug}`} />
-        <header className={styles.head}>
-          <Link href={`/${lang}/${path}`} className={styles.pathLink}>
-            {dict.paths[path].label}
-          </Link>
-          <h1 className={styles.title}>{meta.title}</h1>
-          <p className={styles.meta}>{metaLine.join(" · ")}</p>
+        <header className={styles.head} data-has-stack={pages.length > 0}>
+          {pages.length > 0 && (
+            <div className={styles.stack}>
+              <PageStack
+                pages={pages}
+                labels={{ page: dict.post.page, previous: dict.post.previous, next: dict.post.next, open: dict.post.open }}
+              />
+            </div>
+          )}
+          <div className={styles.info}>
+            <Link href={`/${lang}/${path}`} className={styles.pathLink}>
+              {dict.paths[path].label}
+            </Link>
+            <h1 className={styles.title}>
+              {meta.titleImage && titleRatio ? (
+                <>
+                  {/* Odręczny tytuł dla oka (maska w kolorze); prawdziwy tekst dla Google i czytników ekranu. */}
+                  <span
+                    className={styles.handwritten}
+                    aria-hidden="true"
+                    style={{ maskImage: `url("${meta.titleImage}")`, WebkitMaskImage: `url("${meta.titleImage}")`, aspectRatio: String(titleRatio) }}
+                  />
+                  <span className={styles.visuallyHidden}>{meta.title}</span>
+                </>
+              ) : (
+                meta.title
+              )}
+            </h1>
+            <p className={styles.meta}>{metaLine.join(" · ")}</p>
+            {meta.excerpt && <p className={styles.excerpt}>{meta.excerpt}</p>}
+          </div>
         </header>
       </div>
 
       <div className={styles.body}>
-        {meta.cover && (
-          <figure className={styles.cover}>
-            <Image
-              src={meta.cover}
-              alt={meta.coverAlt ?? ""}
-              width={1600}
-              height={1100}
-              priority
-              sizes="(min-width: 900px) 820px, 100vw"
-              className={styles.coverImage}
-            />
-          </figure>
-        )}
 
         {post.isFallback && (
           <p className={styles.notice}>
@@ -87,24 +103,6 @@ export default async function PostPage({ params }: PageProps<"/[lang]/[path]/[sl
           <Content />
         </article>
 
-        {meta.scans && meta.scans.length > 0 && (
-          <details className={styles.original}>
-            <summary>{dict.post.original}</summary>
-            <div className={styles.scans}>
-              {meta.scans.map((src, i) => (
-                <a key={src} href={src} className={styles.scan}>
-                  <Image
-                    src={src}
-                    alt={`${dict.post.page} ${i + 1}`}
-                    width={1200}
-                    height={1650}
-                    sizes="(min-width: 900px) 380px, 90vw"
-                  />
-                </a>
-              ))}
-            </div>
-          </details>
-        )}
 
         <Link href={`/${lang}/${path}`} className={styles.back}>
           ← {dict.post.backTo} {dict.paths[path].label}
