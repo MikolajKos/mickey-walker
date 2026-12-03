@@ -5,10 +5,10 @@ import { Hero } from "@/components/home/Hero";
 import { CrazyPrinterTerminal } from "@/components/home/HeroTerminals";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getLatestPost, getPostsByPath } from "@/lib/data";
 import { getDictionary } from "@/lib/dictionaries";
 import { formatDayMonth, postDetail } from "@/lib/format";
 import { hasLocale } from "@/lib/locales";
+import { getPostsForDisplay, postHref, type DisplayPost } from "@/lib/posts";
 import { pathIds, type PathId } from "@/lib/paths";
 import experiencePhoto from "@/public/images/hero/experience.jpg";
 import expressPhoto from "@/public/images/hero/express.jpg";
@@ -26,7 +26,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
-  const latest = getLatestPost();
+  const posts = await getPostsForDisplay(lang);
+  const latest = posts[0];
+
+  // "26 listopada, Kraków" albo samo "26 listopada", gdy wpis nie ma szczegółów.
+  const metaLine = (post: DisplayPost) =>
+    [formatDayMonth(post.meta.date, lang), postDetail(post)].filter(Boolean).join(", ");
 
   const photo = (src: typeof experiencePhoto, alt: string) => (
     <Image src={src} alt={alt} fill sizes="(min-width: 900px) 460px, 100vw" style={{ objectFit: "cover" }} />
@@ -54,7 +59,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         }))}
         latest={
           latest
-            ? { title: latest.title, href: `/${lang}/${latest.path}`, pathLabel: dict.paths[latest.path].label }
+            ? { title: latest.meta.title, href: postHref(lang, latest), pathLabel: dict.paths[latest.path].label }
             : null
         }
         labels={dict.home}
@@ -73,14 +78,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           tagline={dict.paths[id].tagline}
           description={dict.chapters[id]}
           lately={dict.home.lately}
-          posts={getPostsByPath(id)
-            .sort((a, b) => b.date.localeCompare(a.date))
+          posts={posts
+            .filter((post) => post.path === id)
             .slice(0, 2)
-            .map((post) => ({
-              title: post.title,
-              href: `/${lang}/${post.path}`,
-              meta: `${formatDayMonth(post.date, lang)}, ${postDetail(post)}`,
-            }))}
+            .map((post) => ({ title: post.meta.title, href: postHref(lang, post), meta: metaLine(post) }))}
           stepIn={{ label: dict.home.stepIn, href: `/${lang}/${id}` }}
         />
       ))}

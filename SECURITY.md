@@ -12,6 +12,11 @@ Code that touches request data:
 | `proxy.ts` | URL path and the `Accept-Language` header, only to redirect `/x` to `/<lang>/x` | Read in full on every change |
 | `next.config.ts` | Security headers and CSP | Read in full on every change |
 | `package.json` / `package-lock.json` | Third-party code | Review every added or updated dependency |
+| `content/**/*.mdx` | Blog posts. MDX is compiled to code at build time | Only the site owner writes posts |
+| `lib/posts.ts` | Reads post files from `content/` at build time and validates their `meta` | Read on change |
+
+Dependencies added for posts (official Next.js MDX setup): `@next/mdx`, `@mdx-js/loader`, `@mdx-js/react`, `@types/mdx` (dev).
+They run at build time to compile MDX; post metadata uses `export const meta` instead of YAML frontmatter, so no extra parser is needed.
 
 UI components (`components/`, CSS, animations) only render our own content.
 

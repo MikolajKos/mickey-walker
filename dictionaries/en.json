@@ -35,5 +35,17 @@
   "alt": {
     "experience": "Me smiling on a mountain trail with trekking poles, a misty valley behind",
     "express": "Album cover: me in a pale sweater, standing between dark pine trunks"
+  },
+  "post": {
+    "minRead": "min read",
+    "onlyIn": "This post is only available in",
+    "languageName": {
+      "pl": "Polish",
+      "en": "English"
+    },
+    "original": "See the handwritten original",
+    "page": "Page",
+    "backTo": "Back to",
+    "noPosts": "Nothing here yet. The first post is on its way."
   }
 }

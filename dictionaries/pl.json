@@ -35,5 +35,17 @@
   "alt": {
     "experience": "Uśmiechnięty na górskim szlaku z kijkami, za mną zamglona dolina",
     "express": "Okładka albumu: ja w jasnym swetrze między ciemnymi pniami sosen"
+  },
+  "post": {
+    "minRead": "min czytania",
+    "onlyIn": "Ten wpis jest dostępny tylko",
+    "languageName": {
+      "pl": "po polsku",
+      "en": "po angielsku"
+    },
+    "original": "Zobacz odręczny oryginał",
+    "page": "Strona",
+    "backTo": "Wróć do",
+    "noPosts": "Jeszcze nic tu nie ma. Pierwszy wpis jest w drodze."
   }
 }
