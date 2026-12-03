@@ -46,6 +46,9 @@
     "original": "See the handwritten original",
     "page": "Page",
     "backTo": "Back to",
-    "noPosts": "Nothing here yet. The first post is on its way."
+    "noPosts": "Nothing here yet. The first post is on its way.",
+    "previous": "Previous page",
+    "next": "Next page",
+    "open": "Open full size"
   }
 }
