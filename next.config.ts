@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -48,4 +49,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// MDX: pliki wpisów (content/**/*.mdx) kompilowane do komponentów Reacta przy buildzie.
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

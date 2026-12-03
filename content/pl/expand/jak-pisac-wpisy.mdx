@@ -1,0 +1,50 @@
+export const meta = {
+  title: "Jak pisać wpisy (ściąga)",
+  date: "2026-12-03",
+  excerpt: "Wzór wpisu: nagłówek z danymi, Markdown, obrazki i skany oryginału. Szkic, niewidoczny na produkcji.",
+  draft: true,
+  cover: "/images/paper-grid.jpg",
+  coverAlt: "Kartka w kratkę",
+  tags: ["Ściąga", "MDX"],
+};
+
+To jest **wpis testowy** i jednocześnie ściąga. Ma `draft: true`, więc widać go lokalnie i w podglądach Vercela, ale nie na produkcji.
+
+## Gdzie leży plik
+
+Wpis to jeden plik: `content/<język>/<ścieżka>/<slug>.mdx`, na przykład `content/pl/expand/oen-1.mdx`. Adres wpisu powstaje z położenia pliku: `/pl/expand/oen-1`. Nazwa pliku to tylko małe litery, cyfry i myślniki.
+
+Jeśli wpis istnieje tylko po polsku, wersja angielska strony pokaże go z dopiskiem, że jest dostępny tylko po polsku.
+
+## Nagłówek z danymi
+
+Na samej górze pliku jest blok `export const meta = { ... }`:
+
+- `title`, `date` (RRRR-MM-DD) i `excerpt` są wymagane,
+- `cover` to okładka (skan kartki), a `coverAlt` jej opis,
+- `scans` to lista skanów wszystkich stron oryginału,
+- `draft: true` ukrywa wpis na produkcji,
+- dodatki zależne od ścieżki: `place` i `coords` (Experience), `tags` (Expand), `bpm`, `key` i `duration` (Express).
+
+Obrazki wpisu trzymamy w `public/posts/<ścieżka>/<slug>/`, a w nagłówku i w treści podajemy ścieżkę od `/posts/...`.
+
+## Treść w Markdownie
+
+Zwykły tekst piszesz akapitami. **Pogrubienie**, *kursywa*, [link](https://github.com/MikolajKos) i `kod w linii`.
+
+> Cytat wygląda tak.
+
+1. Lista numerowana
+2. Drugi punkt
+
+Blok kodu:
+
+```cpp
+int main() {
+  return 0;
+}
+```
+
+---
+
+Linia pozioma oddziela części wpisu.
