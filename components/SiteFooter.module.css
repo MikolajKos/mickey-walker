@@ -4,7 +4,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
   padding: 48px clamp(20px, 5vw, 72px);
   background: #1c1a17;
@@ -14,8 +14,34 @@
 }
 
 .logo {
-  font-weight: 700;
+  display: inline-flex;
   text-decoration: none;
+}
+
+/* To samo logo co w nagłówku (components/Logo.tsx), mniejsze i bez animacji składania.
+   Połówki trzeba ułożyć jedna pod drugą, tak jak w SiteHeader.module.css. */
+.logoMark {
+  position: relative;
+  display: block;
+  height: 44px;
+  aspect-ratio: 920 / 552;
+}
+
+.logoMark [data-half] {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+}
+
+.logoMark [data-half="top"] { top: 0; }
+.logoMark [data-half="bottom"] { top: 50%; }
+
+.logoMark [data-fold],
+.logoMark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .nav {

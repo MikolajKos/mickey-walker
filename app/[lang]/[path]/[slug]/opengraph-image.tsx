@@ -15,7 +15,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Mickey Walker";
 
-const ACCENT = { experience: "#e9a05c", expand: "#5ec4b4", express: "#ec86ae" } as const;
+const ACCENT = { experience: "#e9a05c", expand: "#5ec4b4", express: "#cf5a62" } as const;
 
 export async function generateStaticParams() {
   return allPostParams();

@@ -1,20 +1,21 @@
 {
   "nav": {
     "about": "O mnie",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "sections": "Działy"
   },
   "paths": {
     "experience": {
       "label": "To Experience.",
-      "tagline": "miejsca, ludzie i to, co we mnie zostaje"
+      "tagline": "miejsca, ludzie i osobowa jaźń"
     },
     "expand": {
       "label": "To Expand.",
-      "tagline": "rzeczy, które buduję, żeby je zrozumieć"
+      "tagline": "ziemska technologia w kosmicznym wydaniu"
     },
     "express": {
       "label": "To Express.",
-      "tagline": "dźwięki, których nie umiem zatrzymać dla siebie"
+      "tagline": "dźwięki, słowa i ich uwalniająca natura"
     }
   },
   "home": {
@@ -25,12 +26,13 @@
     "stepIn": "Wejdź"
   },
   "chapters": {
-    "experience": "[Dwa, trzy zdania od serca: czym są dla ciebie podróże i co z nich przywozisz.]",
-    "expand": "[Dwa, trzy zdania: co cię ciągnie do kodu i elektroniki.]",
-    "express": "[Dwa, trzy zdania: czym jest dla ciebie tworzenie muzyki.]"
+    "experience": "Zadajemy pytania, ponieważ czegoś nie rozumiemy. Czy odpowiedź nie powinna polegać na doświadczeniu tego przez nas samych? Moje przemyślenia, ludzie i miejsca, które odwiedzam, to przestrzeń, która pomaga mi doświadczyć samego siebie.",
+    "expand": "Aby dosięgnąć gwiazd, na jakiś czas muszę się pochylić nad Ziemią. To tutaj dojrzewa moje zrozumienie technologii, ale przede wszystkim, odkrywając jej zastosowanie, jestem w stanie tworzyć praktyczne rozwiązania.",
+    "express": "Dokąd udają się myśli, kiedy nasze emocje nie pozwalają im odejść? Zamiast szukać odpowiedzi na to pytanie, pomagam im się wydostać przez moje słowa. Piszę teksty, aby dzielić się ze światem swoim wnętrzem i przemyśleniami."
   },
   "footer": {
-    "github": "GitHub"
+    "github": "GitHub",
+    "photos": "Zdjęcia"
   },
   "alt": {
     "experience": "Uśmiechnięty na górskim szlaku z kijkami, za mną zamglona dolina",
@@ -50,5 +52,10 @@
     "previous": "Poprzednia kartka",
     "next": "Następna kartka",
     "open": "Otwórz w pełnym rozmiarze"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "lead": "Chcesz pogadać o podróżach, kodzie albo muzyce? Napisz.",
+    "email": "E-mail"
   }
 }
