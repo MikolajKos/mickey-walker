@@ -33,7 +33,7 @@ type HeroProps = {
 const THEME: Record<PathId, { accent: string; bg: string }> = {
   experience: { accent: "#e9a05c", bg: "#1a2226" },
   expand: { accent: "#5ec4b4", bg: "#151c2a" },
-  express: { accent: "#ec86ae", bg: "#16120f" },
+  express: { accent: "#cf5a62", bg: "#16120f" },
 };
 const NEUTRAL_BG = "#1e1c1a";
 
