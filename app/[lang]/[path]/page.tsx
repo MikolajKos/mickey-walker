@@ -14,6 +14,10 @@ export function generateStaticParams() {
   return pathIds.map((path) => ({ path }));
 }
 
+// Wszystkie 6 podstron powstaje statycznie przy buildzie, więc blokowanie nic nie kosztuje.
+// Bez tego tryb dev ostrzega, że `params` są czytane poza <Suspense> (tak samo jak w [slug]/page.tsx).
+export const instant = false;
+
 // Podstrona ścieżki: /pl/expand itd. TYMCZASOWO prosta lista wpisów, do czasu projektu podstron.
 export default async function PathPage({ params }: PageProps<"/[lang]/[path]">) {
   const { lang, path } = await params;
