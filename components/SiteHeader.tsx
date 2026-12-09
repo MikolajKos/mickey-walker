@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Dictionary } from "@/lib/dictionaries";
 import { locales, type Locale } from "@/lib/locales";
+import { contact } from "@/lib/contact";
+import { LinkedInIcon } from "./LinkedInIcon";
 import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
@@ -17,8 +19,19 @@ export function SiteHeader({ lang, nav, rest }: SiteHeaderProps) {
         <Logo className={styles.logoMark} />
       </Link>
       <nav aria-label="Main" className={styles.nav}>
-        <Link href={`/${lang}/about`}>{nav.about}</Link>
         <Link href={`/${lang}/contact`}>{nav.contact}</Link>
+        {contact.linkedin && (
+          <a
+            href={contact.linkedin}
+            rel="me noopener noreferrer"
+            target="_blank"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            className={styles.social}
+          >
+            <LinkedInIcon className={styles.socialIcon} />
+          </a>
+        )}
         <span className={styles.langs}>
           {locales.map((locale, i) => (
             <span key={locale}>

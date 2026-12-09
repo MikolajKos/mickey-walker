@@ -112,6 +112,22 @@
   font-weight: 500;
 }
 
+/* Ikona LinkedIn: wysokość dopasowana do tekstu menu, kolor z nagłówka. */
+.social {
+  display: inline-flex;
+  opacity: 0.85;
+}
+
+.social:hover,
+.social:focus-visible {
+  opacity: 1;
+}
+
+.socialIcon {
+  width: 18px;
+  height: 18px;
+}
+
 .langs {
   font-size: 13px;
 }
