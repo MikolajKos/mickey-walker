@@ -1,20 +1,21 @@
 {
   "nav": {
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "sections": "Sections"
   },
   "paths": {
     "experience": {
       "label": "To Experience.",
-      "tagline": "places, people, and what stays with me"
+      "tagline": "places, people and the personal self"
     },
     "expand": {
       "label": "To Expand.",
-      "tagline": "things I build to understand them"
+      "tagline": "earthly technology, cosmic edition"
     },
     "express": {
       "label": "To Express.",
-      "tagline": "sounds I can't keep to myself"
+      "tagline": "sounds, words and their liberating nature"
     }
   },
   "home": {
@@ -25,12 +26,13 @@
     "stepIn": "Step in"
   },
   "chapters": {
-    "experience": "[Two or three sentences from the heart: what travelling means to you and what you bring back.]",
-    "expand": "[Two or three sentences: what draws you to code and electronics.]",
-    "express": "[Two or three sentences: what making music is for you.]"
+    "experience": "We ask questions because there is something we don't understand. Shouldn't the answer lie in experiencing it ourselves? My thoughts, the people and the places I visit are a space that helps me experience myself.",
+    "expand": "To reach the stars, for a while I have to keep my feet on the Earth. This is where my understanding of technology matures, but above all, by discovering how it can be used, I am able to build practical solutions.",
+    "express": "Where do thoughts go when our emotions won't let them leave? Instead of searching for an answer to that question, I help them escape through my words. I write lyrics to share my inner world and my thoughts with the world."
   },
   "footer": {
-    "github": "GitHub"
+    "github": "GitHub",
+    "photos": "Photos"
   },
   "alt": {
     "experience": "Me smiling on a mountain trail with trekking poles, a misty valley behind",
@@ -50,5 +52,10 @@
     "previous": "Previous page",
     "next": "Next page",
     "open": "Open full size"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Want to talk about travel, code or music? Get in touch.",
+    "email": "Email"
   }
 }
