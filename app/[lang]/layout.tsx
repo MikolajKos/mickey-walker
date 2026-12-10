@@ -12,6 +12,8 @@ const ui = Space_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-ui
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
+  // Bazowy adres dla linków w metadanych (np. obrazki Open Graph przy udostępnianiu linku).
+  metadataBase: new URL("https://mickeywalker.me"),
   title: "Mickey Walker",
   description: "To Experience. To Expand. To Express.",
 };
