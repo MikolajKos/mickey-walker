@@ -15,6 +15,7 @@ export type PostMeta = {
   titleImage?: string; // odręczny tytuł jako SVG (design/titles/trace_title.py), np. "/posts/expand/oen-1/title.svg"
   cover?: string; // okładka (skan kartki), ścieżka w public/, np. "/posts/expand/oen-1/cover.jpg"
   coverAlt?: string;
+  shareImage?: string; // tło podglądu linku (Open Graph), JPG/PNG w public/; bez niego używana jest okładka
   scans?: string[]; // skany wszystkich stron oryginału, w kolejności
   // dodatki zależne od ścieżki (wszystkie opcjonalne)
   place?: string;
@@ -58,7 +59,7 @@ function validate(file: string, meta: unknown): PostMeta {
   if (m.titleImage !== undefined && (typeof m.titleImage !== "string" || !m.titleImage.endsWith(".svg"))) {
     fail(file, "meta.titleImage musi wskazywać plik .svg");
   }
-  const images = [m.cover, m.titleImage, ...((m.scans as unknown[] | undefined) ?? [])].filter((v) => v !== undefined);
+  const images = [m.cover, m.titleImage, m.shareImage, ...((m.scans as unknown[] | undefined) ?? [])].filter((v) => v !== undefined);
   for (const image of images) {
     if (typeof image !== "string" || !image.startsWith("/") || image.includes("..")) {
       fail(file, `ścieżki obrazków muszą zaczynać się od "/" (pliki w public/): ${String(image)}`);

@@ -1,6 +1,6 @@
 // Obrazek do udostępniania (Open Graph), 1200×630: LinkedIn, Messenger, Slack itd. pokazują go
 // automatycznie po wklejeniu linku do wpisu. Generowany przy buildzie dla każdego wpisu:
-// w tle przyciemniona okładka (skan kartki), na pierwszym planie ścieżka, tytuł i data.
+// w tle przyciemnione zdjęcie z meta.shareImage (albo okładka, gdy go nie ma), na pierwszym planie ścieżka, tytuł i data.
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -45,7 +45,7 @@ async function loadAssets(cover: string | undefined): Promise<{ font: string; co
 async function renderPng(lang: string, pathId: string, slug: string): Promise<string> {
   "use cache";
   const post = hasLocale(lang) && isPathId(pathId) ? await getDisplayPost(lang, pathId, slug) : undefined;
-  const assets = await loadAssets(post?.meta.cover);
+  const assets = await loadAssets(post?.meta.shareImage ?? post?.meta.cover);
   const font = Buffer.from(assets.font, "base64");
 
   // Nieistniejący wpis (np. pomocniczy "brak-wpisow"): sam napis Mickey Walker.
