@@ -11,21 +11,38 @@
 .t3 { view-timeline-name: --c3; }
 
 /* Detal: karta, na którą najeżdża następna, lekko gaśnie. Tylko tam, gdzie działa stos kart
-   i gdzie przeglądarka wspiera animacje sterowane scrollem. Inne przeglądarki po prostu tego nie pokażą. */
+   i gdzie przeglądarka wspiera animacje sterowane scrollem. Inne przeglądarki po prostu tego nie pokażą.
+   Przyciemnienie to czarna nakładka (::after) ze zmienną przezroczystością, a nie filter: brightness()
+   na całej karcie. Filtr zmuszał przeglądarkę do ponownego rysowania dużej, pochylonej karty przy każdym
+   kroku scrolla (a w To Expand dodatkowo co mrugnięcie kursora terminala), co w Chrome czasem zostawiało
+   niedorysowane fragmenty. Zmianę przezroczystości karta graficzna robi bez przerysowywania treści. */
 @keyframes recede {
-  to { filter: brightness(0.7); }
+  to { opacity: 0.3; }
 }
 
 @supports (animation-timeline: view()) {
   @media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
-    .recede1,
-    .recede2,
-    .recede3 {
+    .recede1::after,
+    .recede2::after,
+    .recede3::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
       animation: recede linear both;
       animation-range: entry 0% entry 100%;
     }
-    .recede1 { animation-timeline: --c1; } /* hero gaśnie, gdy wjeżdża kartka 1 */
-    .recede2 { animation-timeline: --c2; }
-    .recede3 { animation-timeline: --c3; }
+    /* Na kartkach nakładka ma kształt kartki (te same wymiary i pochylenie co .sheet w Chapter.module.css). */
+    .recede2::after,
+    .recede3::after {
+      inset: -24px -3% -48px;
+      transform: rotate(var(--tilt));
+    }
+    .recede1::after { animation-timeline: --c1; } /* hero gaśnie, gdy wjeżdża kartka 1 */
+    .recede2::after { animation-timeline: --c2; }
+    .recede3::after { animation-timeline: --c3; }
   }
 }
