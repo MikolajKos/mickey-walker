@@ -1,6 +1,9 @@
 <p align="center">
   <a href="https://mickeywalker.me">
-    <img src="design/logo/logo.svg" alt="Mickey Walker logo" width="220">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="design/logo/logo-white.svg">
+      <img src="design/logo/logo.svg" alt="Mickey Walker logo" width="220">
+    </picture>
   </a>
 </p>
 
