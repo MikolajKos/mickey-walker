@@ -29,6 +29,7 @@ A personal, bilingual (🇵🇱 / 🇬🇧) blog by Mikołaj Kosiorek, written a
       <p>We ask questions because there is something we don't understand. Shouldn't the answer lie in experiencing it ourselves? My thoughts, the people and the places I visit are a space that helps me experience myself.</p>
     </td>
     <td width="33%" valign="top">
+      <img src="public/images/paper-grid.jpg" alt="Grid paper, the To Expand background">
       <h3>To Expand</h3>
       <i>earthly technology, cosmic edition</i>
       <p>To reach the stars, for a while I have to keep my feet on the Earth. This is where my understanding of technology matures, but above all, by discovering how it can be used, I am able to build practical solutions.</p>
