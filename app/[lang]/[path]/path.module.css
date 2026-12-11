@@ -58,10 +58,15 @@
   margin: 0;
   font-family: var(--font-display), sans-serif;
   font-weight: 400;
-  font-size: clamp(44px, 8vw, 96px);
+  /* Na telefonie 10.5vw: najdłuższy tytuł („To Experience.”) mieści się w jednej linii od 280px. */
+  font-size: clamp(28px, 10.5vw, 44px);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--accent-on-dark);
+}
+
+@media (min-width: 550px) {
+  .title { font-size: clamp(44px, 8vw, 96px); }
 }
 
 .tagline {
